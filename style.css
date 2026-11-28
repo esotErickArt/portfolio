@@ -781,31 +781,31 @@ right:6px;
   font-size: 2rem;
   cursor: pointer;
 }
-.firefly-project {
+.sf-project-detail {
   max-width: 1100px;
   margin: 0 auto;
 }
-.firefly-project section {
+.sf-project-detail section {
   padding: 2.5rem 5%;
 }
-.firefly-intro .project-kicker {
+.sf-project-intro .project-kicker {
   color: var(--accent);
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.06em;
 }
-.firefly-intro h1 {
+.sf-project-intro h1 {
   margin: 0.3rem 0 0.6rem;
   color: #fff;
   font-size: clamp(2.2rem, 5vw, 3.5rem);
   letter-spacing: 0;
 }
-.firefly-lede {
+.sf-project-lede {
   max-width: 760px;
   color: #ccc;
   margin-bottom: 1.5rem;
 }
-.firefly-hero {
+.sf-project-hero {
   display: block;
   width: 100%;
   max-height: 680px;
@@ -813,19 +813,19 @@ right:6px;
   background: #090909;
   border-radius: 6px;
 }
-.firefly-process > p, .firefly-final > p {
+.sf-project-stage > p, .sf-project-final > p {
   color: #bbb;
   margin: 0.25rem 0 1.25rem;
 }
-.firefly-process-grid, .firefly-final-grid {
+.sf-project-process-grid, .sf-project-final-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
 }
-.firefly-process-grid figure, .firefly-final-grid figure {
+.sf-project-process-grid figure, .sf-project-final-grid figure {
   min-width: 0;
 }
-.firefly-process-grid img, .firefly-final-grid img {
+.sf-project-process-grid img, .sf-project-final-grid img {
   display: block;
   width: 100%;
   max-height: 520px;
@@ -833,7 +833,7 @@ right:6px;
   background: #0c0c0c;
   border-radius: 5px;
 }
-.firefly-process-grid figcaption, .firefly-final-grid figcaption {
+.sf-project-process-grid figcaption, .sf-project-final-grid figcaption {
   color: #aaa;
   font-size: 0.9rem;
   padding-top: 0.45rem;
@@ -880,14 +880,14 @@ right:6px;
     height: 34px;
     font-size: 1.6rem;
   }
-  .firefly-project section {
+  .sf-project-detail section {
     padding: 1.75rem 5%;
   }
-  .firefly-process-grid, .firefly-final-grid {
+  .sf-project-process-grid, .sf-project-final-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
-  .firefly-intro h1 {
+  .sf-project-intro h1 {
     font-size: 2.2rem;
   }
 }
@@ -1198,4 +1198,11 @@ right:6px;
   .slideshow-track.no-transition {
     transition: none !important;
   }
+}
+
+.project-card-link {
+  display: inline-block;
+  margin-top: 0.65rem;
+  color: var(--accent);
+  font-size: 0.85rem;
 }
