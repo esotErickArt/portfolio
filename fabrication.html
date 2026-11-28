@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sculptures &amp; Fabrication | Erick Morell</title>
-<link rel="stylesheet" href="style.css?v=20261128-sf-process-1">
+<link rel="stylesheet" href="style.css?v=20261128-sf-nav-gallery-1">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
 </head><body>
@@ -14,7 +14,6 @@
   <a href="index.html" class="back-link">← Home</a>
 </header>
 <main>
-  <div class="page-title"><h1>Sculptures &amp; Fabrication</h1></div>
   <section class="horizontal-section" aria-labelledby="sf-projects-heading">
     <h2 id="sf-projects-heading">Project Gallery</h2>
     <div class="projects-row">
@@ -32,4 +31,18 @@
       </a>
     </div>
   </section>
+  <div class="sf-scroll-cue" aria-hidden="true">↓</div>
+<script>
+  (() => {
+    const cue = document.querySelector(".sf-scroll-cue");
+    if (!cue) return;
+    const updateCue = () => {
+      const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
+      cue.classList.toggle("is-hidden", window.scrollY > 100 || nearBottom);
+    };
+    window.addEventListener("scroll", updateCue, { passive: true });
+    window.addEventListener("resize", updateCue);
+    updateCue();
+  })();
+</script>
 </main></body></html>
