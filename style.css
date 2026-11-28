@@ -1280,3 +1280,25 @@ right:6px;
     justify-self: end;
   }
 }
+
+
+/* Keep only the project exit action in the sticky mobile header. */
+@media (max-width: 768px) {
+  .sf-project-header {
+    display: flex;
+    justify-content: flex-end;
+    min-height: 52px;
+    padding: 6px 5%;
+  }
+  .sf-project-header > .logo,
+  .sf-project-header > .sub-nav,
+  .sf-project-header > .back-link {
+    display: none;
+  }
+  .sf-project-header > .project-return-link {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 38px;
+    padding: 6px 12px;
+  }
+}
