@@ -1239,3 +1239,44 @@ right:6px;
   color: var(--accent);
   font-size: 0.85rem;
 }
+
+
+/* Sticky navigation and project return link on S&F project pages */
+.sf-project-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  gap: 0.75rem;
+  background: rgba(5, 5, 5, 0.96);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+.project-return-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.project-return-link:hover,
+.project-return-link:focus-visible {
+  background: var(--accent);
+  color: #000;
+}
+@media (max-width: 768px) {
+  .sf-project-header {
+    grid-template-columns: 1fr auto;
+  }
+  .sf-project-header > .project-return-link {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: end;
+  }
+}
