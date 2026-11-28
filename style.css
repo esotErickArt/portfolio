@@ -838,6 +838,31 @@ right:6px;
   font-size: 0.9rem;
   padding-top: 0.45rem;
 }
+.animatronic-media-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.25rem;
+  max-width: 900px;
+}
+.animatronic-media-item {
+  min-width: 0;
+}
+.animatronic-media-item video,
+.animatronic-media-item img {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: 248px;
+  object-fit: contain;
+  background: #080808;
+  border-radius: 5px;
+}
+.animatronic-media-item figcaption {
+  color: #aaa;
+  font-size: 0.9rem;
+  padding-bottom: 0.45rem;
+}
 .project-back-link {
   display: inline-block;
   margin: 0 5% 3rem;
@@ -886,6 +911,14 @@ right:6px;
   .sf-project-process-grid, .sf-project-final-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
+  }
+  .animatronic-media-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .animatronic-media-item video,
+  .animatronic-media-item img {
+    max-width: 100%;
   }
   .sf-project-intro h1 {
     font-size: 2.2rem;
