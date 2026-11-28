@@ -1302,3 +1302,140 @@ right:6px;
     padding: 6px 12px;
   }
 }
+
+
+/* Consistent outlined subpage navigation */
+.sub-nav {
+  gap: 8px;
+}
+.sub-nav .nav-link {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.sub-nav .nav-link.active,
+.sub-nav .nav-link.active:hover {
+  background: var(--accent);
+  color: #000;
+}
+.sub-nav .nav-link:not(.active):hover,
+.sub-nav .nav-link:not(.active):focus-visible {
+  background: rgba(0, 229, 204, 0.12);
+  color: var(--accent);
+}
+@media (max-width: 768px) {
+  .sub-header {
+    gap: 6px 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .sub-header .sub-nav {
+    grid-template-columns: minmax(78px, 0.55fr) minmax(0, 1.45fr);
+    gap: 7px;
+  }
+  .sub-nav .nav-link {
+    min-height: 44px;
+    padding: 8px 7px;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .sub-nav .nav-link:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .sub-nav .nav-link:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .sub-nav .nav-link:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* S&F project cards */
+.projects-row {
+  gap: 20px;
+}
+.project-card {
+  width: min(100%, 340px);
+  padding: 12px;
+  border: 1px solid rgba(0, 229, 204, 0.62);
+  border-radius: 10px;
+  background: #080b0b;
+  box-shadow: 0 0 16px rgba(0, 229, 204, 0.2);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.project-card:hover,
+.project-card:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 24px rgba(0, 229, 204, 0.42);
+  transform: translateY(-2px);
+}
+.project-card img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.project-card h3 {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.project-card p {
+  margin-top: 3px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.project-card-link {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+@media (max-width: 768px) {
+  .projects-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .project-card {
+    width: 100%;
+    max-width: none;
+    padding: 10px;
+  }
+}
+
+/* Floating scroll cue for the S&F project gallery */
+.sf-scroll-cue {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: 18px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(0, 229, 204, 0.72);
+  border-radius: 50%;
+  color: var(--accent);
+  background: rgba(5, 5, 5, 0.78);
+  box-shadow: 0 0 18px rgba(0, 229, 204, 0.4);
+  font-size: 1.65rem;
+  line-height: 1;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: sfScrollCueFloat 1.7s ease-in-out infinite;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.sf-scroll-cue.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+@keyframes sfScrollCueFloat {
+  0%, 100% { margin-bottom: 0; }
+  50% { margin-bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-scroll-cue { animation: none; }
+}
