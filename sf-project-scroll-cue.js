@@ -1,16 +1,18 @@
 (() => {
-  const project = document.querySelector("main.sf-project-detail");
-  if (!project) return;
+  const projectPage = document.querySelector("main.sf-project-detail");
+  const artOrDesignPage = document.body.classList.contains("art-page");
+  if (!projectPage && !artOrDesignPage) return;
 
   const cue = document.createElement("div");
   cue.className = "sf-scroll-cue";
   cue.setAttribute("aria-hidden", "true");
   cue.textContent = "↓";
-  project.append(cue);
+  document.body.append(cue);
 
   const updateCue = () => {
-    const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
-    const pageHasMore = document.documentElement.scrollHeight > window.innerHeight + 1;
+    const pageHeight = document.documentElement.scrollHeight;
+    const pageHasMore = pageHeight > window.innerHeight + 1;
+    const nearBottom = window.scrollY + window.innerHeight >= pageHeight - 40;
     cue.classList.toggle("is-hidden", !pageHasMore || nearBottom);
   };
 

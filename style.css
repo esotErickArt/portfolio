@@ -237,15 +237,29 @@ align-items:center;
 }
 
 .scroll-btn{
-background:transparent;
-color:rgba(255,255,255,0.6);
-border:none;
-font-size:1.8rem;
-padding:6px;
+display:grid;
+place-items:center;
+width:42px;
+height:42px;
+padding:0;
+background:rgba(5,5,5,0.78);
+color:var(--accent);
+border:1px solid rgba(0,229,204,0.72);
+border-radius:50%;
+box-shadow:0 0 18px rgba(0,229,204,0.4);
+font-size:1.45rem;
+line-height:1;
 cursor:pointer;
 z-index:10;
 opacity:0;
-transition:opacity .4s ease;
+animation:sfScrollCuePulse 1.7s ease-in-out infinite;
+transition:opacity .4s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.scroll-btn:hover,
+.scroll-btn:focus-visible{
+border-color:rgba(0,229,204,1);
+box-shadow:0 0 24px rgba(0,229,204,0.82),0 0 38px rgba(0,229,204,0.3);
+outline:none;
 }
 
 .scroll-wrapper.show-arrows .scroll-btn{
@@ -308,7 +322,8 @@ text-align:center;
 }
 
 #lightbox-img,
-#fabrication-lightbox-img{
+#fabrication-lightbox-img,
+#design-lightbox-img{
 max-width:100%;
 max-height:70vh;
 width:auto;
@@ -333,7 +348,9 @@ cursor:pointer;
 #art-prev,
 #art-next,
 #fab-prev,
-#fab-next{
+#fab-next,
+#design-prev,
+#design-next{
 position:fixed;
 top:50%;
 transform:translateY(-50%);
@@ -347,19 +364,23 @@ z-index:99999;
 }
 
 #art-prev,
-#fab-prev{
+#fab-prev,
+#design-prev{
 left:8px;
 }
 
 #art-next,
-#fab-next{
+#fab-next,
+#design-next{
 right:8px;
 }
 
 #art-prev:hover,
 #art-next:hover,
 #fab-prev:hover,
-#fab-next:hover{
+#fab-next:hover,
+#design-prev:hover,
+#design-next:hover{
 color:white;
 }
 
@@ -373,19 +394,23 @@ touch-action:none;
 #art-prev,
 #art-next,
 #fab-prev,
-#fab-next{
+#fab-next,
+#design-prev,
+#design-next{
 font-size:1.7rem;
 padding:4px;
 opacity:0.75;
 }
 
 #art-prev,
-#fab-prev{
+#fab-prev,
+#design-prev{
 left:6px;
 }
 
 #art-next,
-#fab-next{
+#fab-next,
+#design-next{
 right:6px;
 }
 }
@@ -1459,8 +1484,8 @@ right:6px;
   visibility: hidden;
 }
 @keyframes sfScrollCueFloat {
-  0%, 100% { margin-bottom: 0; }
-  50% { margin-bottom: 6px; }
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 7px); }
 }
 @keyframes sfScrollCuePulse {
   0%, 100% {

@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sculptures &amp; Fabrication | Erick Morell</title>
-<link rel="stylesheet" href="style.css?v=20261129-animatronic-layout-pulse-1">
+<link rel="stylesheet" href="style.css?v=20261129-gallery-controls-3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
 </head><body>
@@ -50,7 +50,7 @@
     if (!cue) return;
     const updateCue = () => {
       const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
-      cue.classList.toggle("is-hidden", window.scrollY > 100 || nearBottom);
+      cue.classList.toggle("is-hidden", nearBottom || document.documentElement.scrollHeight <= window.innerHeight + 1);
     };
     window.addEventListener("scroll", updateCue, { passive: true });
     window.addEventListener("resize", updateCue);
