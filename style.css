@@ -1464,3 +1464,9 @@ right:6px;
   padding-top: 0.65rem;
   color: #aaa;
 }
+
+/* Show the complete bust image in its S&F project card. */
+.project-card .bioluminescent-card-image {
+  object-fit: contain;
+  background: #050505;
+}
