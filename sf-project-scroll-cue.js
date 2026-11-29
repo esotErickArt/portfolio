@@ -10,7 +10,8 @@
 
   const updateCue = () => {
     const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
-    cue.classList.toggle("is-hidden", window.scrollY > 100 || nearBottom);
+    const pageHasMore = document.documentElement.scrollHeight > window.innerHeight + 1;
+    cue.classList.toggle("is-hidden", !pageHasMore || nearBottom);
   };
 
   window.addEventListener("scroll", updateCue, { passive: true });

@@ -848,8 +848,7 @@ right:6px;
 .animatronic-media-item {
   min-width: 0;
 }
-.animatronic-media-item video,
-.animatronic-media-item img {
+.animatronic-media-item video {
   display: block;
   width: 100%;
   max-width: 440px;
@@ -858,10 +857,19 @@ right:6px;
   background: #080808;
   border-radius: 5px;
 }
+.animatronic-media-item img {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  object-fit: contain;
+  background: #080808;
+  border-radius: 5px;
+}
 .animatronic-media-item figcaption {
   color: #aaa;
   font-size: 0.9rem;
-  padding-bottom: 0.45rem;
+  padding: 0.3rem 0 0;
 }
 .project-back-link {
   display: inline-block;
