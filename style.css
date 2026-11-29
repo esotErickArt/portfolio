@@ -1467,6 +1467,18 @@ right:6px;
 
 /* Show the complete bust image in its S&F project card. */
 .project-card .bioluminescent-card-image {
+  aspect-ratio: 1 / 1;
   object-fit: contain;
   background: #050505;
+}
+
+/* Let a single process or final image use the full gallery width. */
+.sf-project-process-grid:has(> figure:only-child),
+.sf-project-final-grid:has(> figure:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Give the tall finished bust a larger desktop display area. */
+.sf-project-detail .sf-project-final-grid.bioluminescent-final-grid img {
+  max-height: 760px;
 }
