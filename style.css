@@ -251,7 +251,7 @@ font-size:1.45rem;
 line-height:1;
 cursor:pointer;
 z-index:10;
-opacity:0;
+opacity:1;
 animation:sfScrollCuePulse 1.7s ease-in-out infinite;
 transition:opacity .4s ease, box-shadow .3s ease, border-color .3s ease;
 }
@@ -262,8 +262,11 @@ box-shadow:0 0 24px rgba(0,229,204,0.82),0 0 38px rgba(0,229,204,0.3);
 outline:none;
 }
 
-.scroll-wrapper.show-arrows .scroll-btn{
-opacity:1;
+
+.scroll-btn.is-hidden{
+opacity:0;
+visibility:hidden;
+pointer-events:none;
 }
 
 .scroll-btn.left{
@@ -280,11 +283,7 @@ top:50%;
 transform:translateY(-50%);
 }
 
-@media (min-width:769px){
-.scroll-wrapper:hover .scroll-btn{
-opacity:1;
-}
-}
+
 
 /* LIGHTBOX */
 
@@ -335,11 +334,21 @@ border-radius:8px;
 }
 
 .lightbox-close{
-position:absolute;
-top:10px;
-right:15px;
+position:fixed;
+top:16px;
+right:20px;
+z-index:10001;
+display:grid;
+place-items:center;
+width:42px;
+height:42px;
+border:1px solid rgba(0,229,204,0.8);
+border-radius:50%;
+background:rgba(5,5,5,0.92);
+box-shadow:0 0 16px rgba(0,229,204,0.4);
+color:var(--accent);
 font-size:2rem;
-color:white;
+line-height:1;
 cursor:pointer;
 }
 

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Art | Erick Morell</title>
 
-  <link rel="stylesheet" href="style.css?v=20261129-gallery-controls-3">
+  <link rel="stylesheet" href="style.css?v=20261129-gallery-refine-1">
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
@@ -28,16 +28,10 @@
 </header>
 
   <!-- PAGE TITLE -->
-  <section class="page-title">
-    <h1>Art</h1>
-  </section>
-
   <!-- DIGITAL ART ROW -->
   <section class="horizontal-section">
     <h2>Digital Art</h2>
     <div class="scroll-wrapper">
-
-    <button class="scroll-btn left" type="button" aria-label="Scroll gallery left">&#10094;</button>
 
     <div class="horizontal-scroll">
 
@@ -189,8 +183,6 @@
   <h2>Murals</h2>
   <div class="scroll-wrapper">
 
-<button class="scroll-btn left" type="button" aria-label="Scroll gallery left">&#10094;</button>
-
 <div class="horizontal-scroll">
 
     <img 
@@ -261,8 +253,6 @@
   <h2>Traditional Paintings</h2>
   <div class="scroll-wrapper">
 
-<button class="scroll-btn left" type="button" aria-label="Scroll gallery left">&#10094;</button>
-
 <div class="horizontal-scroll">
 
     <img 
@@ -326,8 +316,6 @@
 <section class="horizontal-section">
   <h2>Drawings</h2>
   <div class="scroll-wrapper">
-
-<button class="scroll-btn left" type="button" aria-label="Scroll gallery left">&#10094;</button>
 
 <div class="horizontal-scroll">
 
@@ -420,9 +408,8 @@
 
 <!-- LIGHTBOX MODAL -->
 <div id="lightbox" class="lightbox">
+  <span class="lightbox-close" role="button" tabindex="0" aria-label="Close image viewer">&times;</span>
   <div class="lightbox-content">
-
-    <span class="lightbox-close">&times;</span>
 
     <img id="lightbox-img" src="" alt="">
 
@@ -479,6 +466,10 @@ function closeLightbox() {
 }
 
 closeBtn.addEventListener('click', closeLightbox);
+closeBtn.setAttribute('role', 'button');
+closeBtn.setAttribute('tabindex', '0');
+closeBtn.setAttribute('aria-label', 'Close image viewer');
+closeBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') closeLightbox(); });
 
 lightbox.addEventListener('click', e => {
   if (e.target === lightbox) closeLightbox();
@@ -519,49 +510,27 @@ function prevImage() {
 document.getElementById("art-next").onclick = nextImage;
 document.getElementById("art-prev").onclick = prevImage;
 
-/* SHOW SCROLL ARROWS TEMPORARILY */
-
+/* Right-side gallery controls */
 document.querySelectorAll('.scroll-wrapper').forEach(wrapper => {
-
-let timer;
-
-function showArrows(){
-wrapper.classList.add('show-arrows');
-
-clearTimeout(timer);
-
-timer = setTimeout(() => {
-wrapper.classList.remove('show-arrows');
-}, 2000);
-}
-
-wrapper.addEventListener('touchstart', showArrows);
-wrapper.addEventListener('mousemove', showArrows);
-
+  const gallery = wrapper.querySelector('.horizontal-scroll');
+  const rightButton = wrapper.querySelector('.scroll-btn.right');
+  const updateRightArrow = () => {
+    const maxScroll = gallery.scrollWidth - gallery.clientWidth;
+    const hasMore = maxScroll > 2;
+    const atEnd = gallery.scrollLeft >= maxScroll - 4;
+    const hidden = !hasMore || atEnd;
+    rightButton.classList.toggle('is-hidden', hidden);
+    rightButton.disabled = hidden;
+    rightButton.setAttribute('aria-hidden', String(hidden));
+  };
+  rightButton.addEventListener('click', () => {
+    gallery.scrollBy({left: gallery.clientWidth * 0.8, behavior: 'smooth'});
+  });
+  gallery.addEventListener('scroll', updateRightArrow, {passive: true});
+  gallery.querySelectorAll('img').forEach(image => image.addEventListener('load', updateRightArrow));
+  window.addEventListener('resize', updateRightArrow);
+  updateRightArrow();
 });
-
-document.querySelectorAll('.scroll-wrapper').forEach(wrapper => {
-
-    const gallery = wrapper.querySelector('.horizontal-scroll');
-    const leftBtn = wrapper.querySelector('.scroll-btn.left');
-    const rightBtn = wrapper.querySelector('.scroll-btn.right');
-
-    leftBtn.addEventListener('click', () => {
-        gallery.scrollBy({
-            left: -gallery.clientWidth * 0.8,
-            behavior: 'smooth'
-        });
-    });
-
-    rightBtn.addEventListener('click', () => {
-        gallery.scrollBy({
-            left: gallery.clientWidth * 0.8,
-            behavior: 'smooth'
-        });
-    });
-
-});
-
 </script>
 </body>
 </html>

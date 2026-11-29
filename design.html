@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Graphic Design & Concept | Erick Morell</title>
 
-  <link rel="stylesheet" href="style.css?v=20261129-gallery-controls-3">
+  <link rel="stylesheet" href="style.css?v=20261129-gallery-refine-1">
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
@@ -28,15 +28,10 @@
 </header>
 
   <!-- PAGE TITLE -->
-  <section class="page-title">
-    <h1>Graphic Design & Concept</h1>
-  </section>
-
- <!-- TYPOGRAPHY -->
+  <!-- TYPOGRAPHY -->
 <section class="horizontal-section">
   <h2>Typography</h2>
   <div class="scroll-wrapper">
-    <button class="scroll-btn left" type="button" aria-label="Scroll gallery left">&#10094;</button>
     <div class="horizontal-scroll">
 
     <img class="lightbox-img design-gallery-image" src="images/design/typography/work1.jpg" alt="Typography design by Erick Morell">
@@ -56,7 +51,6 @@
 <section class="horizontal-section">
   <h2>Branding</h2>
   <div class="scroll-wrapper">
-    <button class="scroll-btn left" type="button" aria-label="Scroll gallery left">&#10094;</button>
     <div class="horizontal-scroll">
 
  
@@ -73,7 +67,6 @@
 <section class="horizontal-section">
   <h2>Illustration</h2>
   <div class="scroll-wrapper">
-    <button class="scroll-btn left" type="button" aria-label="Scroll gallery left">&#10094;</button>
     <div class="horizontal-scroll">
 
     
@@ -93,7 +86,6 @@
 <section class="horizontal-section">
   <h2>Concept Art</h2>
   <div class="scroll-wrapper">
-    <button class="scroll-btn left" type="button" aria-label="Scroll gallery left">&#10094;</button>
     <div class="horizontal-scroll">
 
     <img class="lightbox-img design-gallery-image" src="images/design/concept/work1.jpg" alt="Concept art by Erick Morell">
@@ -119,8 +111,8 @@
 
 <!-- D&C IMAGE VIEWER -->
 <div id="design-lightbox" class="lightbox" aria-hidden="true">
+  <span class="lightbox-close" role="button" tabindex="0" aria-label="Close image viewer">&times;</span>
   <div class="lightbox-content">
-    <span class="lightbox-close" role="button" tabindex="0" aria-label="Close image viewer">&times;</span>
     <img id="design-lightbox-img" src="" alt="">
   </div>
   <div class="lightbox-nav">
@@ -178,18 +170,21 @@
 
   document.querySelectorAll(".scroll-wrapper").forEach(wrapper => {
     const gallery = wrapper.querySelector(".horizontal-scroll");
-    const leftButton = wrapper.querySelector(".scroll-btn.left");
     const rightButton = wrapper.querySelector(".scroll-btn.right");
-    let timer;
-    function showArrows() {
-      wrapper.classList.add("show-arrows");
-      clearTimeout(timer);
-      timer = setTimeout(() => wrapper.classList.remove("show-arrows"), 2000);
-    }
-    wrapper.addEventListener("touchstart", showArrows);
-    wrapper.addEventListener("mousemove", showArrows);
-    leftButton.addEventListener("click", () => gallery.scrollBy({left: -gallery.clientWidth * 0.8, behavior: "smooth"}));
+    const updateRightArrow = () => {
+      const maxScroll = gallery.scrollWidth - gallery.clientWidth;
+      const hasMore = maxScroll > 2;
+      const atEnd = gallery.scrollLeft >= maxScroll - 4;
+      const hidden = !hasMore || atEnd;
+      rightButton.classList.toggle("is-hidden", hidden);
+      rightButton.disabled = hidden;
+      rightButton.setAttribute("aria-hidden", String(hidden));
+    };
     rightButton.addEventListener("click", () => gallery.scrollBy({left: gallery.clientWidth * 0.8, behavior: "smooth"}));
+    gallery.addEventListener("scroll", updateRightArrow, {passive: true});
+    gallery.querySelectorAll("img").forEach(image => image.addEventListener("load", updateRightArrow));
+    window.addEventListener("resize", updateRightArrow);
+    updateRightArrow();
   });
 })();
 </script>
