@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Art | Erick Morell</title>
 
-  <link rel="stylesheet" href="style.css?v=20261129-gallery-refine-1">
+  <link rel="stylesheet" href="style.css?v=20261129-desktop-gallery-slider-1">
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@
     <h2>Digital Art</h2>
     <div class="scroll-wrapper">
 
-    <div class="horizontal-scroll">
+    <div class="horizontal-scroll" id="gallery-track-art-1">
 
     <img 
   src="images/art/digital/work1.jpg"
@@ -172,7 +172,7 @@
 
 </div>
 
-    <button class="scroll-btn right" type="button" aria-label="Scroll gallery right">&#10095;</button>
+    <div class="gallery-scrollbar" role="scrollbar" tabindex="0" aria-label="Gallery 1 position" aria-controls="gallery-track-art-1" aria-orientation="horizontal"><span class="gallery-scrollbar-thumb"></span></div>
 
 
     </div>
@@ -183,7 +183,7 @@
   <h2>Murals</h2>
   <div class="scroll-wrapper">
 
-<div class="horizontal-scroll">
+<div class="horizontal-scroll" id="gallery-track-art-2">
 
     <img 
       src="./images/art/murals/work1.jpg"
@@ -243,7 +243,7 @@
 
 </div>
 
-<button class="scroll-btn right" type="button" aria-label="Scroll gallery right">&#10095;</button>
+<div class="gallery-scrollbar" role="scrollbar" tabindex="0" aria-label="Gallery 2 position" aria-controls="gallery-track-art-2" aria-orientation="horizontal"><span class="gallery-scrollbar-thumb"></span></div>
 
   </div>
 </section>
@@ -253,7 +253,7 @@
   <h2>Traditional Paintings</h2>
   <div class="scroll-wrapper">
 
-<div class="horizontal-scroll">
+<div class="horizontal-scroll" id="gallery-track-art-3">
 
     <img 
       src="./images/art/traditional/work1.jpg"
@@ -305,7 +305,7 @@
 
 </div>
 
-<button class="scroll-btn right" type="button" aria-label="Scroll gallery right">&#10095;</button>
+<div class="gallery-scrollbar" role="scrollbar" tabindex="0" aria-label="Gallery 3 position" aria-controls="gallery-track-art-3" aria-orientation="horizontal"><span class="gallery-scrollbar-thumb"></span></div>
 
   </div>
 </section>
@@ -317,7 +317,7 @@
   <h2>Drawings</h2>
   <div class="scroll-wrapper">
 
-<div class="horizontal-scroll">
+<div class="horizontal-scroll" id="gallery-track-art-4">
 
     <img 
       src="./images/art/drawings/work1.jpg"
@@ -401,7 +401,7 @@
 
 </div>
 
-<button class="scroll-btn right" type="button" aria-label="Scroll gallery right">&#10095;</button>
+<div class="gallery-scrollbar" role="scrollbar" tabindex="0" aria-label="Gallery 4 position" aria-controls="gallery-track-art-4" aria-orientation="horizontal"><span class="gallery-scrollbar-thumb"></span></div>
 
   </div>
 </section>
@@ -428,109 +428,16 @@
 </div>
 
 <script>
-const images = document.querySelectorAll('.lightbox-img');
-
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightbox-img');
-const lightboxTitle = document.getElementById('lightbox-title');
-const lightboxMedium = document.getElementById('lightbox-medium');
-const lightboxDesc = document.getElementById('lightbox-desc');
-const closeBtn = document.querySelector('.lightbox-close');
-
-let currentIndex = 0;
-
-/* Open lightbox */
-images.forEach((img, index) => {
-  img.addEventListener('click', () => {
-    currentIndex = index;
-    openLightbox();
-  });
-});
-
-function openLightbox() {
-  const img = images[currentIndex];
-
-  lightboxImg.src = img.src;
-  lightboxTitle.textContent = img.dataset.title;
-  lightboxMedium.textContent = img.dataset.medium;
-  lightboxDesc.textContent = img.dataset.desc;
-
-  lightbox.classList.add('show');
-  document.body.style.overflow = 'hidden';
-}
-
-/* Close */
-function closeLightbox() {
-  lightbox.classList.remove('show');
-  document.body.style.overflow = 'auto';
-}
-
-closeBtn.addEventListener('click', closeLightbox);
-closeBtn.setAttribute('role', 'button');
-closeBtn.setAttribute('tabindex', '0');
-closeBtn.setAttribute('aria-label', 'Close image viewer');
-closeBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') closeLightbox(); });
-
-lightbox.addEventListener('click', e => {
-  if (e.target === lightbox) closeLightbox();
-});
-
-/* Keyboard navigation */
-document.addEventListener('keydown', e => {
-
-  if (!lightbox.classList.contains('show')) return;
-
-  if (e.key === 'Escape') closeLightbox();
-
-  if (e.key === 'ArrowRight') nextImage();
-
-  if (e.key === 'ArrowLeft') prevImage();
-
-});
-
-/* Next / Prev */
-function nextImage() {
-
-  if (currentIndex < images.length - 1) {
-    currentIndex++;
-    openLightbox();
-  }
-
-}
-
-function prevImage() {
-
-  if (currentIndex > 0) {
-    currentIndex--;
-    openLightbox();
-  }
-
-}
-
-document.getElementById("art-next").onclick = nextImage;
-document.getElementById("art-prev").onclick = prevImage;
-
-/* Right-side gallery controls */
-document.querySelectorAll('.scroll-wrapper').forEach(wrapper => {
-  const gallery = wrapper.querySelector('.horizontal-scroll');
-  const rightButton = wrapper.querySelector('.scroll-btn.right');
-  const updateRightArrow = () => {
-    const maxScroll = gallery.scrollWidth - gallery.clientWidth;
-    const hasMore = maxScroll > 2;
-    const atEnd = gallery.scrollLeft >= maxScroll - 4;
-    const hidden = !hasMore || atEnd;
-    rightButton.classList.toggle('is-hidden', hidden);
-    rightButton.disabled = hidden;
-    rightButton.setAttribute('aria-hidden', String(hidden));
-  };
-  rightButton.addEventListener('click', () => {
-    gallery.scrollBy({left: gallery.clientWidth * 0.8, behavior: 'smooth'});
-  });
-  gallery.addEventListener('scroll', updateRightArrow, {passive: true});
-  gallery.querySelectorAll('img').forEach(image => image.addEventListener('load', updateRightArrow));
-  window.addEventListener('resize', updateRightArrow);
-  updateRightArrow();
-});
+let currentImages=[],currentIndex=0;
+const lightbox=document.getElementById('lightbox'),lightboxImg=document.getElementById('lightbox-img'),lightboxTitle=document.getElementById('lightbox-title'),lightboxMedium=document.getElementById('lightbox-medium'),lightboxDesc=document.getElementById('lightbox-desc'),closeBtn=document.querySelector('.lightbox-close');
+function openLightbox(){const img=currentImages[currentIndex];if(!img)return;lightboxImg.src=img.src;lightboxTitle.textContent=img.dataset.title||'';lightboxMedium.textContent=img.dataset.medium||'';lightboxDesc.textContent=img.dataset.desc||'';lightbox.classList.add('show');document.body.style.overflow='hidden';}
+function closeLightbox(){lightbox.classList.remove('show');document.body.style.overflow='auto';}
+document.querySelectorAll('.horizontal-scroll').forEach(gallery=>{const imgs=Array.from(gallery.querySelectorAll('.lightbox-img'));imgs.forEach((img,index)=>img.addEventListener('click',()=>{currentImages=imgs;currentIndex=index;openLightbox();}));});
+closeBtn.addEventListener('click',closeLightbox);closeBtn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')closeLightbox();});lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});
+function nextImage(){if(currentIndex<currentImages.length-1){currentIndex++;openLightbox();}}function prevImage(){if(currentIndex>0){currentIndex--;openLightbox();}}
+document.getElementById('art-next').onclick=nextImage;document.getElementById('art-prev').onclick=prevImage;
+document.addEventListener('keydown',e=>{if(!lightbox.classList.contains('show'))return;if(e.key==='Escape')closeLightbox();if(e.key==='ArrowRight')nextImage();if(e.key==='ArrowLeft')prevImage();});
 </script>
+<script src="gallery-scrollbar.js?v=20261129-desktop-gallery-slider-1"></script>
 </body>
 </html>

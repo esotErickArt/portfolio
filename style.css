@@ -86,16 +86,6 @@ h2 {
   position: relative;
 }
 
-h2::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  width: 60%;
-  height: 2px;
-  background: var(--accent);
-}
-
 /* WORK GRID (Selected Works on homepage) */
 
 .work-grid {
@@ -228,63 +218,17 @@ height:200px;
 
 }
 
-/* SCROLL ARROWS */
-
-.scroll-wrapper{
-position:relative;
-display:flex;
-align-items:center;
+/* DESKTOP GALLERY SLIDEBARS */
+.scroll-wrapper{position:relative;display:block;}
+.gallery-scrollbar{display:none;}
+@media(min-width:769px){
+.gallery-scrollbar{position:relative;display:block;width:100%;height:12px;margin:.65rem 0 1.25rem;border-radius:999px;background:rgba(255,255,255,.14);cursor:pointer;touch-action:none;user-select:none;}
+.gallery-scrollbar.is-hidden{visibility:hidden;}
+.gallery-scrollbar-thumb{position:absolute;top:0;left:0;height:100%;min-width:42px;border-radius:999px;background:var(--accent);box-shadow:0 0 12px rgba(0,229,204,.55);cursor:grab;}
+.gallery-scrollbar.is-dragging,.gallery-scrollbar.is-dragging .gallery-scrollbar-thumb{cursor:grabbing;}
+.gallery-scrollbar:focus-visible{outline:2px solid #fff;outline-offset:2px;}
 }
-
-.scroll-btn{
-display:grid;
-place-items:center;
-width:42px;
-height:42px;
-padding:0;
-background:rgba(5,5,5,0.78);
-color:var(--accent);
-border:1px solid rgba(0,229,204,0.72);
-border-radius:50%;
-box-shadow:0 0 18px rgba(0,229,204,0.4);
-font-size:1.45rem;
-line-height:1;
-cursor:pointer;
-z-index:10;
-opacity:1;
-animation:sfScrollCuePulse 1.7s ease-in-out infinite;
-transition:opacity .4s ease, box-shadow .3s ease, border-color .3s ease;
-}
-.scroll-btn:hover,
-.scroll-btn:focus-visible{
-border-color:rgba(0,229,204,1);
-box-shadow:0 0 24px rgba(0,229,204,0.82),0 0 38px rgba(0,229,204,0.3);
-outline:none;
-}
-
-
-.scroll-btn.is-hidden{
-opacity:0;
-visibility:hidden;
-pointer-events:none;
-}
-
-.scroll-btn.left{
-position:absolute;
-left:6px;
-top:50%;
-transform:translateY(-50%);
-}
-
-.scroll-btn.right{
-position:absolute;
-right:6px;
-top:50%;
-transform:translateY(-50%);
-}
-
-
-
+@media(max-width:768px){.gallery-scrollbar{display:none;}}
 /* LIGHTBOX */
 
 .lightbox{
