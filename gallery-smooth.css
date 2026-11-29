@@ -8,3 +8,12 @@
     scroll-snap-align: none;
   }
 }
+/* Explicitly disable snap points on Design & Concept desktop galleries. */
+@media (min-width: 769px) {
+  body.design-page .horizontal-section .horizontal-scroll {
+    scroll-snap-type: none !important;
+  }
+  body.design-page .horizontal-section .horizontal-scroll img {
+    scroll-snap-align: none !important;
+  }
+}
