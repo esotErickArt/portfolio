@@ -1378,6 +1378,12 @@ right:6px;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
+
+/* Show the full Scrappy figure in its project card thumbnail. */
+.project-card .scrappy-card-image {
+  object-fit: contain;
+  background: #fff;
+}
 .project-card h3 {
   margin-top: 10px;
   font-size: 1.2rem;
