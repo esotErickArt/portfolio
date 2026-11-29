@@ -1439,3 +1439,22 @@ right:6px;
 @media (prefers-reduced-motion: reduce) {
   .sf-scroll-cue { animation: none; }
 }
+
+
+/* Beauty Salon process timelapse player */
+.beauty-salon-video-figure {
+  margin: 0 auto;
+  text-align: center;
+}
+.sf-project-video {
+  display: block;
+  width: min(100%, 380px);
+  max-height: 70vh;
+  margin: 0 auto;
+  border-radius: 6px;
+  background: #000;
+}
+.beauty-salon-video-figure figcaption {
+  padding-top: 0.65rem;
+  color: #aaa;
+}
