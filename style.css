@@ -871,6 +871,18 @@ right:6px;
   font-size: 0.9rem;
   padding: 0.3rem 0 0;
 }
+
+@media (min-width: 769px) {
+  .animatronic-media-row {
+    grid-template-areas:
+      "video primary"
+      "additional primary";
+    grid-template-rows: auto auto;
+  }
+  .animatronic-media-item:nth-child(1) { grid-area: video; }
+  .animatronic-media-item:nth-child(2) { grid-area: primary; }
+  .animatronic-media-item:nth-child(3) { grid-area: additional; }
+}
 .project-back-link {
   display: inline-block;
   margin: 0 5% 3rem;
@@ -1439,7 +1451,7 @@ right:6px;
   line-height: 1;
   pointer-events: none;
   transform: translateX(-50%);
-  animation: sfScrollCueFloat 1.7s ease-in-out infinite;
+  animation: sfScrollCueFloat 1.7s ease-in-out infinite, sfScrollCuePulse 1.7s ease-in-out infinite;
   transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 .sf-scroll-cue.is-hidden {
@@ -1450,8 +1462,18 @@ right:6px;
   0%, 100% { margin-bottom: 0; }
   50% { margin-bottom: 6px; }
 }
+@keyframes sfScrollCuePulse {
+  0%, 100% {
+    border-color: rgba(0, 229, 204, 0.55);
+    box-shadow: 0 0 12px rgba(0, 229, 204, 0.28);
+  }
+  50% {
+    border-color: rgba(0, 229, 204, 1);
+    box-shadow: 0 0 24px rgba(0, 229, 204, 0.82), 0 0 38px rgba(0, 229, 204, 0.3);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .sf-scroll-cue { animation: none; }
+  .sf-scroll-cue { animation: sfScrollCuePulse 2.4s ease-in-out infinite; }
 }
 
 
