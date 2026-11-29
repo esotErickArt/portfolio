@@ -1,0 +1,10 @@
+/* Keep desktop gallery scrolling continuous while preserving mobile swipe snapping. */
+@media (min-width: 769px) {
+  .horizontal-scroll {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+  }
+  .horizontal-scroll img {
+    scroll-snap-align: none;
+  }
+}
